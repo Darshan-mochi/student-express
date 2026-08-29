@@ -1,0 +1,8 @@
+.main-content {
+  min-height: calc(100vh - 80px); /* 80px for navbar approx */
+  padding-bottom: 2rem;
+}
+
+.text-center {
+  text-align: center;
+}

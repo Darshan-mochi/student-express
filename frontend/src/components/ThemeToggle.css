@@ -1,0 +1,74 @@
+.theme-toggle {
+  position: relative;
+  width: 64px;
+  height: 32px;
+  background-color: var(--border);
+  border-radius: 99px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+  transition: background-color 0.3s ease;
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+.theme-toggle:hover {
+  opacity: 0.9;
+}
+
+.track-icon {
+  position: absolute;
+  width: 50%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  z-index: 1;
+}
+
+.track-sun {
+  left: 0;
+}
+
+.track-moon {
+  right: 0;
+}
+
+.track-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.toggle-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s cubic-bezier(0.4, 0.0, 0.2, 1), background-color 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.theme-toggle.light .toggle-thumb {
+  transform: translateX(0);
+  background-color: #f59e0b;
+  color: white;
+}
+
+.theme-toggle.dark .toggle-thumb {
+  transform: translateX(32px);
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  color: white;
+}
+
+.toggle-thumb svg {
+  width: 14px;
+  height: 14px;
+}
