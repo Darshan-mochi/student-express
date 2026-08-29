@@ -50,7 +50,7 @@ const AppContent = () => {
           <Route path="/saved" element={<ProtectedRoute><SavedItems /></ProtectedRoute>} />
           <Route path="/post-item" element={<ProtectedRoute><PostItem /></ProtectedRoute>} />
           <Route path="/chat" element={<ProtectedRoute><Inbox /></ProtectedRoute>} />
-          <Route path="/chat/:itemId" element={<ProtectedRoute><Chat /></ProtectedRoute>} />
+          <Route path="/chat/:itemId/:otherUserId" element={<ProtectedRoute><Chat /></ProtectedRoute>} />
           <Route path="/analytics" element={<ProtectedRoute><Analytics /></ProtectedRoute>} />
         </Routes>
       </main>

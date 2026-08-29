@@ -204,15 +204,19 @@ app.delete('/api/items/:id', authenticate, async (req, res) => {
 
 // --- CHAT ROUTES ---
 
-app.get('/api/chat/:itemId', authenticate, async (req, res) => {
+app.get('/api/chat/:itemId/:otherUserId', authenticate, async (req, res) => {
   try {
     const messages = await db.all(`
       SELECT messages.*, users.name as sender_name 
       FROM messages 
       JOIN users ON messages.sender_id = users.id 
-      WHERE item_id = ? AND (sender_id = ? OR receiver_id = ?)
+      WHERE item_id = ? 
+      AND (
+        (sender_id = ? AND receiver_id = ?) OR 
+        (sender_id = ? AND receiver_id = ?)
+      )
       ORDER BY created_at ASC
-    `, [req.params.itemId, req.user.id, req.user.id]);
+    `, [req.params.itemId, req.user.id, req.params.otherUserId, req.params.otherUserId, req.user.id]);
     
     res.json(messages);
   } catch (error) {
@@ -220,12 +224,12 @@ app.get('/api/chat/:itemId', authenticate, async (req, res) => {
   }
 });
 
-app.post('/api/chat/:itemId', authenticate, async (req, res) => {
-  const { text, receiverId } = req.body;
+app.post('/api/chat/:itemId/:otherUserId', authenticate, async (req, res) => {
+  const { text } = req.body;
   try {
     const result = await db.run(
       'INSERT INTO messages (sender_id, receiver_id, item_id, text) VALUES (?, ?, ?, ?)',
-      [req.user.id, receiverId, req.params.itemId, text]
+      [req.user.id, req.params.otherUserId, req.params.itemId, text]
     );
     res.status(201).json({ id: result.lastID, text });
   } catch (error) {

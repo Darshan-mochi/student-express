@@ -157,7 +157,7 @@ export const ItemDetails = () => {
           {/* Embedded Chat */}
           {showChat && (
             <div style={{ marginTop: '2rem', animation: 'fadeIn 0.3s ease-out' }}>
-              <Chat embedded={true} explicitItemId={item.id} />
+              <Chat embedded={true} explicitItemId={item.id} explicitOtherUserId={item.seller.id} />
             </div>
           )}
         </div>

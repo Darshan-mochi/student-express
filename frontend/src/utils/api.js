@@ -50,17 +50,17 @@ export const deleteItem = async (id) => {
   return res.json();
 };
 
-export const getMessages = async (itemId) => {
-  const res = await fetch(`${API_URL}/chat/${itemId}`, { headers: getAuthHeaders() });
+export const getMessages = async (itemId, otherUserId) => {
+  const res = await fetch(`${API_URL}/chat/${itemId}/${otherUserId}`, { headers: getAuthHeaders() });
   if (!res.ok) throw new Error('Failed to fetch messages');
   return res.json();
 };
 
 export const sendMessage = async (itemId, receiverId, text) => {
-  const res = await fetch(`${API_URL}/chat/${itemId}`, {
+  const res = await fetch(`${API_URL}/chat/${itemId}/${receiverId}`, {
     method: 'POST',
     headers: getAuthHeaders(),
-    body: JSON.stringify({ receiverId, text })
+    body: JSON.stringify({ text })
   });
   if (!res.ok) throw new Error('Failed to send message');
   return res.json();

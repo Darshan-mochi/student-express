@@ -6,41 +6,50 @@ import { Button } from '../../components/Button';
 import { getMessages, sendMessage, getItemById } from '../../utils/api';
 import { useAuth } from '../../context/AuthContext';
 
-export const Chat = ({ embedded = false, explicitItemId }) => {
+export const Chat = ({ embedded = false, explicitItemId, explicitOtherUserId }) => {
   const params = useParams();
   const itemId = explicitItemId || params.itemId || params.id;
+  const otherUserId = explicitOtherUserId || params.otherUserId;
   const { user } = useAuth();
   const [messages, setMessages] = useState([]);
   const [newMessage, setNewMessage] = useState('');
   const [item, setItem] = useState(null);
 
   useEffect(() => {
-    // Fetch item details to get receiver ID and title
     getItemById(itemId).then(setItem).catch(console.error);
-    
-    // Fetch chat history
-    getMessages(itemId).then(setMessages).catch(console.error);
-  }, [itemId]);
+    if (otherUserId) {
+      getMessages(itemId, otherUserId).then(setMessages).catch(console.error);
+    }
+  }, [itemId, otherUserId]);
 
   const handleSend = async (e) => {
     e.preventDefault();
-    if (newMessage.trim() && item) {
+    if (newMessage.trim() && item && otherUserId) {
       try {
-        // The receiver is the seller, unless we are the seller, then it's complex.
-        // For MVP, assume we are a buyer chatting with the seller.
-        const receiverId = item.seller.id;
-        
-        await sendMessage(itemId, receiverId, newMessage);
+        await sendMessage(itemId, otherUserId, newMessage);
         setNewMessage('');
         
-        // Refresh messages
-        const updatedMessages = await getMessages(itemId);
+        const updatedMessages = await getMessages(itemId, otherUserId);
         setMessages(updatedMessages);
       } catch (error) {
         alert(error.message);
       }
     }
   };
+
+  if (!item || !otherUserId) return <div className="container">Loading chat...</div>;
+
+  // Determine the name of the person we are chatting with
+  let chatPartnerName = "User";
+  if (user.id !== item.seller.id) {
+    // If we are NOT the seller, the partner is the seller
+    chatPartnerName = item.seller.name;
+  } else {
+    // If we ARE the seller, the partner is the buyer. Extract from messages if available.
+    const partnerMessage = messages.find(m => m.sender_id !== user.id);
+    if (partnerMessage) chatPartnerName = partnerMessage.sender_name;
+    else chatPartnerName = "Buyer"; 
+  }
 
   if (!item) return <div className="container">Loading chat...</div>;
 
@@ -54,10 +63,10 @@ export const Chat = ({ embedded = false, explicitItemId }) => {
         <div style={{ padding: '1rem 1.5rem', borderBottom: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
             <div style={{ width: '40px', height: '40px', borderRadius: '50%', backgroundColor: 'var(--primary)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold' }}>
-              {item.seller.name.charAt(0)}
+              {chatPartnerName.charAt(0).toUpperCase()}
             </div>
             <div>
-              <h3 style={{ margin: 0, fontSize: '1rem' }}>{item.seller.name}</h3>
+              <h3 style={{ margin: 0, fontSize: '1rem' }}>{chatPartnerName}</h3>
               <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-secondary)' }}>Regarding: {item.title}</p>
             </div>
           </div>

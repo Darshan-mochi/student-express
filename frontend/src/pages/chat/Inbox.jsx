@@ -21,7 +21,7 @@ export const Inbox = () => {
           <p style={{ color: 'var(--text-secondary)' }}>You don't have any messages yet.</p>
         ) : (
           conversations.map(conv => (
-            <Card key={`${conv.item_id}-${conv.other_user_id}`} hoverable style={{ padding: '1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: 'pointer' }} onClick={() => navigate(`/chat/${conv.item_id}`)}>
+            <Card key={`${conv.item_id}-${conv.other_user_id}`} hoverable style={{ padding: '1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: 'pointer' }} onClick={() => navigate(`/chat/${conv.item_id}/${conv.other_user_id}`)}>
               <div>
                 <h3 style={{ marginBottom: '0.25rem' }}>{conv.other_user_name}</h3>
                 <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem' }}>Regarding: {conv.item_title}</p>
